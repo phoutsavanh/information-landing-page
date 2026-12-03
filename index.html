@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ສູນຂໍ້ມູນຜູ້ເຂົ້າຮ່ວມຝຶກອົບຮົມ | MRI &amp; LAOSTAT II — ວັງວຽງ 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-deep: #102442;
+      --primary-soft: #eef3fa;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --accent-border: #99f6e4;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --border: #dce4ef;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Lao', 'Phetsarath OT', 'Saysettha OT', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Sticky Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      white-space: nowrap;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 55%, #164e63 100%);
+      color: #fff;
+      padding: 36px 16px 46px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.22), transparent 45%),
+                  radial-gradient(circle at 10% 90%, rgba(251, 191, 36, 0.12), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .pill-update {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .pill-org {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      line-height: 1.35;
+      font-weight: 800;
+    }
+    .hero-subtitle {
+      margin: 0 0 22px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 780px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 13px 15px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+    .hero-stat-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .hero-stat-sub {
+      font-size: 0.78rem;
+      color: #99f6e4;
+      margin-top: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: -22px auto 48px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 72px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #edf2f7;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .section-desc {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .badge-teal { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .badge-navy { background: var(--primary-soft); color: var(--primary); border: 1px solid #cbd5e1; }
+
+    /* Updates Box */
+    .update-list {
+      display: grid;
+      gap: 10px;
+    }
+    .update-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .update-item.highlight {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+    .update-item.teal {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .update-dot {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .update-item h4 {
+      margin: 0 0 2px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .update-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Timeline / Logistics */
+    .timeline-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .t-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fcfdff;
+    }
+    .t-card-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .t-card-date {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .t-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .hotel-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    .hotel-info h4 { margin: 0 0 3px; color: var(--primary); font-size: 1rem; }
+    .hotel-info p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-deep); text-decoration: none; }
+    .btn-teal { background: var(--accent); color: #fff; }
+    .btn-teal:hover { filter: brightness(1.07); text-decoration: none; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; text-decoration: none; }
+
+    /* Province Selector & Allowance Card */
+    .province-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .prov-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .prov-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .prov-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(27, 54, 93, 0.22);
+    }
+
+    .allowance-panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 18px;
+    }
+    .allowance-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .allowance-header h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--primary);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .kpi.cash-total {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .kpi-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .kpi.cash-total .kpi-value { color: var(--accent); }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+    .notice-teal {
+      background: var(--ok-soft);
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+    }
+    .notice-gold {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #78350f;
+    }
+
+    /* Agenda Tabs */
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+    .day-tab {
+      flex-shrink: 0;
+      font-family: inherit;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .day-tab:hover { border-color: var(--accent); }
+    .day-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+    }
+    .day-tab .dt-label { font-size: 0.75rem; opacity: 0.85; font-weight: 700; display: block; }
+    .day-tab .dt-date { font-size: 0.9rem; font-weight: 800; display: block; }
+
+    .agenda-day-banner {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .agenda-list {
+      display: grid;
+      gap: 10px;
+    }
+    .agenda-row {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 14px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .agenda-row.is-break {
+      background: #f8fafc;
+      border-style: dashed;
+    }
+    .agenda-time {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .agenda-body h4 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .agenda-bullets {
+      margin: 4px 0 6px;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .agenda-bullets li { margin-bottom: 2px; }
+    .agenda-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* Interactive Checklist */
+    .checklist-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-wrap {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-text {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .prep-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      background: #fcfdff;
+    }
+    .prep-group h4 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      font-size: 0.88rem;
+    }
+    .check-item:hover { background: #f1f5f9; }
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    /* Resources & Contact Grid */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .res-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+    }
+    .res-card h4 { margin: 0 0 4px; font-size: 0.95rem; color: var(--primary); }
+    .res-card p { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+    .placeholder-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px dashed var(--gold-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px 16px 40px;
+      font-size: 0.84rem;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 680px) {
+      .agenda-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .navbar-inner {
+        padding: 8px 12px;
+      }
+      .section {
+        padding: 16px;
+      }
+    }
+
+    @media print {
+      .navbar, .btn, .province-pills, .day-tabs { display: none !important; }
+      body { background: #fff; }
+      .section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-badge">LAOSTAT II</span>
+        <span>ສູນຂໍ້ມູນຜູ້ເຂົ້າຮ່ວມຝຶກອົບຮົມ</span>
+      </div>
+      <div class="nav-links">
+        <a href="#updates">ອັບເດດລ່າສຸດ</a>
+        <a href="#logistics">ສະຖານທີ່ &amp; ເດີນທາງ</a>
+        <a href="#allowances">ສິດປະໂຫຍດແຂວງ</a>
+        <a href="#agenda">ວາລະ 4 ວັນ</a>
+        <a href="#checklist">ສິ່ງທີ່ຕ້ອງກຽມ</a>
+        <a href="#contact">ເອກະສານ &amp; ຕິດຕໍ່</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top-row">
+        <span class="pill pill-update" id="hero-update-pill">📢 ອັບເດດລ່າສຸດ: 03 ທັນວາ 2026</span>
+        <span class="pill pill-org">ສະຖາບັນຄົ້ນຄວ້າເສດຖະກິດມະຫາພາກ (MRI / ສວສສຊ) &amp; LAOSTAT II</span>
+      </div>
+      <h1>ການສ້າງຄວາມອາດສາມາດໃນການວິໄຈຂໍ້ມູນ ແລະ ການຕິດຕາມເສດຖະກິດມະຫາພາກ</h1>
+      <p class="hero-subtitle">
+        Capacity Building on Data Analysis and Macroeconomic Monitoring — ໜ້າລວມຂໍ້ມູນສຳຄັນ, ວາລະຫຼ້າສຸດ, ສິດປະໂຫຍດຕາມແຂວງ ແລະ ລາຍການກຽມຄວາມພ້ອມສຳລັບຜູ້ເຂົ້າຮ່ວມຈາກ 5 ແຂວງເປົ້າໝາຍ ແລະ ຂັ້ນສູນກາງ.
+      </p>
+
+      <div class="hero-grid">
+        <div class="hero-stat">
+          <div class="hero-stat-label">📅 ວັນເດີນທາງເຂົ້າ – ອອກ</div>
+          <div class="hero-stat-val">7 – 12 ທັນວາ 2026</div>
+          <div class="hero-stat-sub" id="countdown-text">ກຳລັງຄິດໄລ່...</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">🎓 ວັນຝຶກອົບຮົມຕົວຈິງ (4 ວັນເຕັມ)</div>
+          <div class="hero-stat-val">8 – 11 ທັນວາ 2026</div>
+          <div class="hero-stat-sub">ເວລາ 08:00 – 16:30 ໂມງ</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">🏛️ ຫ້ອງປະຊຸມຝຶກອົບຮົມ (ທີ່ພັກ: ຕາມອັດທະຍາໃສ)</div>
+          <div class="hero-stat-val">ໂຮງແຮມ ທະວີສຸກ (Thavisouk)</div>
+          <div class="hero-stat-sub">ເມືອງວັງວຽງ, ແຂວງວຽງຈັນ</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">👥 ພາກສ່ວນເຂົ້າຮ່ວມ (36 ທ່ານ)</div>
+          <div class="hero-stat-val">5 ແຂວງ (20) + ສູນກາງ (16)</div>
+          <div class="hero-stat-sub">ວຽງຈັນ, ບໍລິຄຳໄຊ, ຄຳມ່ວນ, ໄຊຍະບູລີ, ຫຼວງພະບາງ</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Section 1: Latest Updates -->
+    <section id="updates" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📌 ຂໍ້ມູນອັບເດດລ່າສຸດທີ່ຜູ້ຝຶກອົບຮົມຕ້ອງຮູ້</h2>
+          <p class="section-desc">ກວດສອບການປ່ຽນແປງ ແລະ ຂໍ້ແນະນຳສຳຄັນກ່ອນອອກເດີນທາງໄປເມືອງວັງວຽງ</p>
+        </div>
+        <span class="badge badge-gold" id="version-badge">ສະບັບອັບເດດ 03/12/2026</span>
+      </div>
+      <div class="update-list" id="updates-container"></div>
+    </section>
+
+    <!-- Section 2: Venue & Travel Schedule -->
+    <section id="logistics" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🏛️ ສະຖານທີ່ຝຶກອົບຮົມ, ທີ່ພັກ ແລະ ກຳນົດການເດີນທາງ</h2>
+          <p class="section-desc">ລາຍລະອຽດສະຖານທີ່ຈັດກອງປະຊຸມ, ການຈັດຫາທີ່ພັກຕາມອັດທະຍາໃສ ແລະ ການເດີນທາງ</p>
+        </div>
+        <span class="badge badge-teal">ທີ່ພັກເລືອກຊອກເອງຕາມອັດທະຍາໃສ</span>
+      </div>
+
+      <div class="timeline-cards">
+        <div class="t-card">
+          <div class="t-card-tag">ມື້ເດີນທາງເຂົ້າ</div>
+          <div class="t-card-date">ວັນຈັນ, 7 ທັນວາ 2026</div>
+          <p><strong>13:30 – 17:00:</strong> ຜູ້ເຂົ້າຮ່ວມຈາກສູນກາງ ແລະ 5 ແຂວງ ເດີນທາງຮອດເມືອງວັງວຽງ ແລະ ເຂົ້າພັກຕາມທີ່ພັກທີ່ແຕ່ລະທ່ານເລືອກໄວ້.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-card-tag">ໄລຍະຝຶກອົບຮົມ (4 ວັນເຕັມ)</div>
+          <div class="t-card-date">ວັນຄານ 8 – ວັນສຸກ 11 ທັນວາ</div>
+          <p><strong>08:00 – 16:30:</strong> ຝຶກອົບຮົມທີ່ <strong>ໂຮງແຮມ ທະວີສຸກ</strong>. ລົງທະບຽນ 08:00, ເລີ່ມ 08:30. ລວມອາຫານທ່ຽງ (Lunch Buffet) ແລະ ກາເຟເຊົ້າ-ບ່າຍ.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-card-tag">ມື້ເດີນທາງກັບ</div>
+          <div class="t-card-date">ວັນເສົາ, 12 ທັນວາ 2026</div>
+          <p><strong>07:00 – 08:30:</strong> Check-out ອອກຈາກທີ່ພັກຂອງທ່ານ.<br><strong>08:30 – 12:00:</strong> ເດີນທາງກັບຄືນທ້ອງຖິ່ນໂດຍສະຫວັດດີພາບ.</p>
+        </div>
+      </div>
+
+      <div class="hotel-banner">
+        <div class="hotel-info">
+          <h4>📍 ຫ້ອງປະຊຸມ: ໂຮງແຮມ ທະວີສຸກ (Thavisouk Hotel &amp; Resort), ເມືອງວັງວຽງ</h4>
+          <p><strong>ຄ່າຫ້ອງພັກ:</strong> ໂຄງການຈ່າຍເປັນເງິນສົດລວມໃຫ້ທ່ານແລ້ວ (2,100,000 ₭/ທ່ານ) — <strong>ໃຫ້ຜູ້ຝຶກອົບຮົມຊອກທີ່ພັກຕາມອັດທະຍາໃສ</strong> (ສາມາດພັກທີ່ ທະວີສຸກ ຫຼື ໂຮງແຮມໃກ້ຄຽງໄດ້ຕາມສະດວກ ໂດຍ<strong>ບໍ່ຕ້ອງນຳໃບບິນໂຮງແຮມມາສະສາງ</strong>).</p>
+        </div>
+        <a id="hotel-map-btn" href="https://maps.google.com/?q=Thavisouk+Hotel+Vang+Vieng" target="_blank" rel="noopener" class="btn btn-primary">🗺️ ເປີດແຜນທີ່ຫ້ອງປະຊຸມ</a>
+      </div>
+    </section>
+
+    <!-- Section 3: Province-Specific Entitlements -->
+    <section id="allowances" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">💼 ສິດປະໂຫຍດ &amp; ອັດຕາເບີກຈ່າຍສະເພາະພາກສ່ວນຂອງທ່ານ</h2>
+          <p class="section-desc">ກົດເລືອກແຂວງ ຫຼື ພາກສ່ວນຂອງທ່ານ ເພື່ອເບິ່ງລາຍລະອຽດເບ້ຍລ້ຽງ ແລະ ຄ່ານ້ຳມັນທີ່ຈະໄດ້ຮັບຕົວຈິງ</p>
+        </div>
+        <span class="badge badge-navy">4 ທ່ານ / ແຂວງ (ໂຄຕ້າລົດ 2 ຄັນ)</span>
+      </div>
+
+      <div class="province-pills" id="province-pills"></div>
+      <div class="allowance-panel" id="allowance-panel"></div>
+    </section>
+
+    <!-- Section 4: 4-Day Agenda -->
+    <section id="agenda" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📅 ວາລະກອງປະຊຸມຝຶກອົບຮົມ (ສະບັບອັບເດດ)</h2>
+          <p class="section-desc">ເລືອກແຕ່ລະມື້ເພື່ອເບິ່ງຫົວຂໍ້, ເວລາ, ເຄື່ອງມືທີ່ໃຊ້ ແລະ ຄູຝຶກ/ວິທະຍາກອນ</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ ພິມ / ບັນທຶກ PDF</button>
+      </div>
+
+      <div class="day-tabs" id="day-tabs"></div>
+      <div id="agenda-content"></div>
+    </section>
+
+    <!-- Section 5: Trainee Checklist -->
+    <section id="checklist" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">✅ ສິ່ງທີ່ຜູ້ຝຶກອົບຮົມຕ້ອງກຽມກ່ອນເຂົ້າຮ່ວມ</h2>
+          <p class="section-desc">ຕິກກວດສອບລາຍການດ້ານລຸ່ມ (ລະບົບບັນທຶກຄວາມຄືບໜ້າໄວ້ໃນເຄື່ອງຂອງທ່ານອັດຕະໂນມັດ)</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="reset-checklist-btn">↺ ລ້າງການຕິກ</button>
+      </div>
+
+      <div class="checklist-progress">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text">0 / 0 ລາຍການ</div>
+      </div>
+
+      <div class="prep-grid" id="checklist-grid"></div>
+    </section>
+
+    <!-- Section 6: Resources & Contacts -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🔗 ລິ້ງເອກະສານ &amp; ຊ່ອງທາງຕິດຕໍ່ປະສານງານ</h2>
+          <p class="section-desc">ເຂົ້າເຖິງເອກະສານປະກອບການຝຶກອົບຮົມ ແລະ ຕິດຕໍ່ກອງເລຂາ</p>
+        </div>
+      </div>
+      <div class="resource-grid" id="resources-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>ສະຖາບັນຄົ້ນຄວ້າເສດຖະກິດມະຫາພາກ (MRI), ສວສສຊ &amp; ໂຄງການສ້າງຄວາມສາມາດລະບົບສະຖິຕິແຫ່ງຊາດ ໄລຍະ II (LAOSTAT II)</div>
+    <div style="margin-top:4px;">ວັງວຽງ, ແຂວງວຽງຈັນ • 7 – 12 ທັນວາ 2026</div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       CONFIG: ພາກສ່ວນແກ້ໄຂຂໍ້ມູນງ່າຍສຳລັບຜູ້ຈັດງານ (Update Center)
+       ========================================================================= */
+    const CONFIG = {
+      lastUpdatedText: "03 ທັນວາ 2026",
+      checkinDateISO: "2026-12-07T13:30:00+07:00",
+      trainingStartISO: "2026-12-08T08:00:00+07:00",
+      hotelMapUrl: "https://maps.google.com/?q=Thavisouk+Hotel+Vang+Vieng",
+
+      // ລິ້ງສຳຄັນ ແລະ ຂໍ້ມູນຕິດຕໍ່ (ແກ້ໄຂ URL ແລະ ເບີໂທໄດ້ທີ່ນີ້ເລີຍ)
+      links: {
+        googleDriveUrl: "https://drive.google.com/drive/folders/1R4e2xO38ry0JAPy7W71V617PiUA3XU7s",
+        googleDriveLabel: "7-11 Training on Macroeconomics in VV",
+        whatsappGroupUrl: "",    // ຕົວຢ່າງ: "https://chat.whatsapp.com/..."
+        preSurveyUrl: "",        // ຕົວຢ່າງ: "https://forms.gle/..."
+        contacts: [
+          {
+            name: "ທ່ານ ພຸດສະຫວັນ ບຸບຜາວັນ",
+            role: "ຜູ້ປະສານງານ & ວິທະຍາກອນ (MRI)",
+            phoneDisplay: "020 5991 4245",
+            telHref: "tel:+8562059914245",
+            waHref: "https://wa.me/8562059914245"
+          },
+          {
+            name: "ທ່ານ ນາງ ຄຸນຄຳ ວິໄລໄຟ",
+            role: "ຜູ້ປະສານງານ & ວິທະຍາກອນ (MRI)",
+            phoneDisplay: "020 29 163 007",
+            telHref: "tel:+8562029163007",
+            waHref: "https://wa.me/8562029163007"
+          }
+        ]
+      },
+
+      // ລາຍການອັບເດດລ່າສຸດ (ສະແດງຢູ່ດ້ານເທິງສຸດ)
+      updates: [
+        {
+          style: "highlight",
+          icon: "🏨",
+          title: "ຄ່າຫ້ອງພັກ: ຊອກທີ່ພັກຕາມອັດທະຍາໃສ & ບໍ່ຕ້ອງການເອກະສານດ້ານການເງິນ",
+          desc: "ໂຄງການລວມອັດຕາຄ່າພັກເຊົາ (2,100,000 ₭/ທ່ານ), ເບ້ຍລ້ຽງ ແລະ ຄ່ານ້ຳມັນ ເຂົ້າໃນຍອດເງິນສົດໃຫ້ທ່ານເລືອກທີ່ພັກເອງຕາມອັດທະຍາໃສແລ້ວ. <strong>ບໍ່ຕ້ອງນຳໃບບິນໂຮງແຮມ ຫຼື ເອກະສານດ້ານການເງິນມາສະສາງ</strong> — ສາມາດມາເຊັນຮັບເງິນສົດໄດ້ເລີຍ."
+        },
+        {
+          style: "teal",
+          icon: "🗓️",
+          title: "ກຳນົດການເດີນທາງ & ຝຶກອົບຮົມ 4 ວັນເຕັມ (ຫ້ອງປະຊຸມ ໂຮງແຮມ ທະວີສຸກ)",
+          desc: "ເດີນທາງເຂົ້າວັນຈັນ 7 ທັນວາ (13:30–17:00), ຝຶກອົບຮົມເຕັມ 4 ວັນ 8–11 ທັນວາ (08:00–16:30) ທີ່ ໂຮງແຮມ ທະວີສຸກ, ແລະ ເດີນທາງກັບວັນເສົາ 12 ທັນວາ (ຕອນເຊົ້າ)."
+        },
+        {
+          style: "",
+          icon: "💻",
+          title: "ກຽມ Laptop, ບັນຊີ Gmail ແລະ ຂໍ້ມູນເສດຖະກິດແຂວງ + ດາວໂຫຼດເອກະສານ",
+          desc: "ມື້ທີ 3–4 ຈະມີພາກປະຕິບັດ AI (Gemini, NotebookLM, Google Sheets/Docs) ແລະ ຮ່າງບົດ Capstone ສະພາບເສດຖະກິດແຂວງ (2–3 ໜ້າ). ເຂົ້າເບິ່ງເອກະສານປະກອບໄດ້ໃນ Google Drive ດ້ານລຸ່ມ."
+        }
+      ],
+
+      // ຂໍ້ມູນສິດປະໂຫຍດແຍກຕາມແຂວງ (ອີງຕາມຕາຕະລາງຄິດໄລ່ເບີກຈ່າຍ 5 ແຂວງ 4 ທ່ານ — ລວມຄ່າພັກເຊົາແລ້ວ)
+      provinces: [
+        {
+          id: "vientiane_prov",
+          name: "ແຂວງວຽງຈັນ",
+          participants: 4,
+          cars: 2,
+          distanceKm: 87,
+          kmPerLiter: 9,
+          litersOneWay: 10,
+          perDiemMeeting: 875000,   // 5 ວັນ x 175,000
+          perDiemTravel: 500000,    // 2 ວັນ x 250,000
+          hotelAllowance: 2100000,  // 6 ຄືນ x 350,000
+          travelFuelTeam: 1364000,
+          adminFuelTeam: 1705500,   // 5L x 2 ຄັນ x 5 ວັນ x 34,110
+          envelopePerPerson: 4240000
+        },
+        {
+          id: "bolikhamxay",
+          name: "ແຂວງບໍລິຄຳໄຊ",
+          participants: 4,
+          cars: 2,
+          distanceKm: 307,
+          kmPerLiter: 9,
+          litersOneWay: 34,
+          perDiemMeeting: 875000,
+          perDiemTravel: 500000,
+          hotelAllowance: 2100000,
+          travelFuelTeam: 4639000,
+          adminFuelTeam: 1705500,
+          envelopePerPerson: 5060000
+        },
+        {
+          id: "khammouane",
+          name: "ແຂວງຄຳມ່ວນ",
+          participants: 4,
+          cars: 2,
+          distanceKm: 510,
+          kmPerLiter: 9,
+          litersOneWay: 57,
+          perDiemMeeting: 875000,
+          perDiemTravel: 500000,
+          hotelAllowance: 2100000,
+          travelFuelTeam: 7777000,
+          adminFuelTeam: 1705500,
+          envelopePerPerson: 5845000
+        },
+        {
+          id: "xayaboury",
+          name: "ແຂວງໄຊຍະບູລີ",
+          participants: 4,
+          cars: 2,
+          distanceKm: 326,
+          kmPerLiter: 9,
+          litersOneWay: 36,
+          perDiemMeeting: 875000,
+          perDiemTravel: 500000,
+          hotelAllowance: 2100000,
+          travelFuelTeam: 4912000,
+          adminFuelTeam: 1705500,
+          envelopePerPerson: 5125000
+        },
+        {
+          id: "luangprabang",
+          name: "ແຂວງຫຼວງພະບາງ",
+          participants: 4,
+          cars: 2,
+          distanceKm: 231,
+          kmPerLiter: 7,
+          litersOneWay: 33,
+          perDiemMeeting: 875000,
+          perDiemTravel: 500000,
+          hotelAllowance: 2100000,
+          travelFuelTeam: 4503000,
+          adminFuelTeam: 1705500,
+          envelopePerPerson: 5025000
+        },
+        {
+          id: "central",
+          name: "ຂັ້ນສູນກາງ (ສຄສພ/ສວສສຊ)",
+          participants: 16,
+          cars: 1,
+          distanceKm: 157,
+          kmPerLiter: 9,
+          litersOneWay: 17,
+          perDiemMeeting: 875000,
+          perDiemTravel: 500000,
+          hotelAllowance: 2100000,
+          travelFuelTeam: 1160000,
+          adminFuelTeam: 0,
+          envelopePerPerson: 3475000,
+          isCentral: true
+        }
+      ],
+
+      // ວາລະກອງປະຊຸມ (ຈັດລຽງເວລາ ແລະ ຕັດແຖວຊ້ຳອອກໃຫ້ສະອາດຕາມໄຟລ໌ Word ລ່າສຸດ)
+      agendaDays: [
+        {
+          id: "day0",
+          shortLabel: "ເດີນທາງເຂົ້າ",
+          dateLabel: "ຈັນ 7 ທັນວາ",
+          theme: "ວັນຈັນ, 7 ທັນວາ 2026 — ວັນເດີນທາງຂອງຄະນະສູນກາງ ແລະ 5 ແຂວງເປົ້າໝາຍ",
+          sessions: [
+            {
+              time: "13:30 – 17:00",
+              title: "ເດີນທາງຮອດເມືອງວັງວຽງ ແລະ ເຂົ້າພັກຕາມອັດທະຍາໃສ",
+              bullets: [
+                "ຄະນະຮັບຜິດຊອບຈາກສູນກາງ ແລະ ຜູ້ເຂົ້າຮ່ວມຈາກ 5 ແຂວງ (ວຽງຈັນ, ບໍລິຄຳໄຊ, ຄຳມ່ວນ, ໄຊຍະບູລີ, ຫຼວງພະບາງ) ເດີນທາງຮອດ ເມືອງວັງວຽງ",
+                "ເຂົ້າພັກຕາມທີ່ພັກທີ່ແຕ່ລະທ່ານຈັດຫາໄວ້ຕາມອັດທະຍາໃສ",
+                "ພັກຜ່ອນຕາມອັດທະຍາໄສ (ກຽມເຂົ້າຮ່ວມຝຶກອົບຮົມ 08:00 ມື້ອື່ນທີ່ ໂຮງແຮມ ທະວີສຸກ)"
+              ],
+              speaker: "ກອງເລຂາ & ຜູ້ເຂົ້າຮ່ວມທຸກພາກສ່ວນ",
+              isBreak: false
+            }
+          ]
+        },
+        {
+          id: "day1",
+          shortLabel: "ມື້ທີ 1",
+          dateLabel: "ຄານ 8 ທັນວາ",
+          theme: "ມື້ທີ 1: ວັນຄານ, 8 ທັນວາ 2026 — ພາບລວມເສດຖະກິດມະຫາພາກ ແລະ ແຫຼ່ງຂໍ້ມູນສະຖິຕິ",
+          sessions: [
+            { time: "08:00 – 08:30", title: "ລົງທະບຽນຜູ້ເຂົ້າຮ່ວມ (Registration)", bullets: [], speaker: "ກອງເລຂາ", isBreak: false },
+            {
+              time: "08:30 – 09:00",
+              title: "ພິທີເປີດກອງປະຊຸມຝຶກອົບຮົມຢ່າງເປັນທາງການ",
+              bullets: [
+                "ລາຍງານຈຸດປະສົງ ແລະ ຄວາມເປັນມາຂອງກອງປະຊຸມ ໂດຍ ຜູ້ຕາງໜ້າສະຖາບັນ MRI",
+                "ກ່າວເປີດກອງປະຊຸມ ໂດຍ ຫົວໜ້າສະຖາບັນຄົ້ນຄວ້າເສດຖະກິດມະຫາພາກ (MRI)"
+              ],
+              speaker: "ຄະນະປະທານ & ສະຖາບັນ MRI",
+              isBreak: false
+            },
+            { time: "09:00 – 09:15", title: "ຖ່າຍຮູບລວມໝູ່ (Group Photo) & ພັກຜ່ອນດື່ມກາເຟ", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            {
+              time: "09:15 – 10:30",
+              title: "ແນະນຳກ່ຽວກັບ LASES ແລະ ພາລະບົດບາດຂອງ MRI",
+              bullets: ["ໂຄງສ້າງການເຮັດວຽກຂອງ LASES ແລະ ສະຖາບັນ MRI"],
+              speaker: "ທ່ານ ນ ຄູນຄຳ ວິໄລໄຟ",
+              isBreak: false
+            },
+            {
+              time: "10:30 – 12:00",
+              title: "ການເຂົ້ານຳໃຊ້ຂໍ້ມູນເສດຖະກິດມະຫາພາກຈາກ LSB Website & ບົດປະເມີນ 9 ເດືອນ 2026",
+              bullets: [
+                "ວິທີເຂົ້າເຖິງ ແລະ ດຶງຂໍ້ມູນເສດຖະກິດມະຫາພາກຈາກ Data Portal / ເວັບໄຊ LSB",
+                "ນຳສະເໜີບົດປະເມີນເສດຖະກິດມະຫາພາກປະຈຳ 9 ເດືອນ ປີ 2026"
+              ],
+              speaker: "ທ່ານ ພຸດສະຫວັນ ບຸບຜາວັນ & ທ່ານ ຈັນສີ ສາມະວົງ",
+              isBreak: false
+            },
+            { time: "12:00 – 13:30", title: "ພັກຮັບປະທານອາຫານທ່ຽງ (Lunch Buffet)", bullets: [], speaker: "ໂຮງແຮມ ທະວີສຸກ", isBreak: true },
+            {
+              time: "13:30 – 15:00",
+              title: "ຄວາມຮູ້ພື້ນຖານ ແລະ ການວິເຄາະລົງເລິກໂຄງສ້າງດັດຊະນີລາຄາການຊົມໃຊ້ (CPI) ແລະ ອັດຕາເງິນເຟີ້ ຢູ່ ສປປ ລາວ",
+              bullets: [],
+              speaker: "ທ່ານ ສຸກວິນາ ພິລາວັນ",
+              isBreak: false
+            },
+            { time: "15:00 – 15:15", title: "ພັກຜ່ອນດື່ມກາເຟ (Coffee Break)", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            {
+              time: "15:15 – 16:30",
+              title: "ການວິເຄາະລົງເລິກ CPI ແລະ ອັດຕາເງິນເຟີ້ ຢູ່ ສປປ ລາວ (ຕໍ່)",
+              bullets: [],
+              speaker: "ທ່ານ ສຸກວິນາ ພິລາວັນ",
+              isBreak: false
+            }
+          ]
+        },
+        {
+          id: "day2",
+          shortLabel: "ມື້ທີ 2",
+          dateLabel: "ພຸດ 9 ທັນວາ",
+          theme: "ມື້ທີ 2: ວັນພຸດ, 9 ທັນວາ 2026 — ການວິເຄາະແຫຼ່ງການເຕີບໂຕ ແລະ ໂຄງສ້າງຂະແໜງການ",
+          sessions: [
+            { time: "08:00 – 08:30", title: "ລົງທະບຽນ & ທົບທວນເນື້ອໃນມື້ທີ 1", bullets: [], speaker: "ກອງເລຂາ", isBreak: false },
+            { time: "08:30 – 10:00", title: "ຄວາມຮູ້ກ່ຽວກັບອັດຕາແລກປ່ຽນ ແລະ ເສດຖະກິດລາວ", bullets: [], speaker: "ທ່ານ ສົມສະນິດ ຈັນທະວົງສີ", isBreak: false },
+            { time: "10:00 – 10:15", title: "ພັກຜ່ອນດື່ມກາເຟ (Coffee Break)", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            { time: "10:15 – 12:00", title: "ຄວາມຮູ້ກ່ຽວກັບອັດຕາແລກປ່ຽນ ແລະ ເສດຖະກິດລາວ (ຕໍ່)", bullets: [], speaker: "ທ່ານ ສົມສະນິດ ຈັນທະວົງສີ", isBreak: false },
+            { time: "12:00 – 13:30", title: "ພັກຮັບປະທານອາຫານທ່ຽງ (Lunch Buffet)", bullets: [], speaker: "ໂຮງແຮມ ທະວີສຸກ", isBreak: true },
+            {
+              time: "13:30 – 15:00",
+              title: "ການວິເຄາະນະໂຍບາຍການເງິນ ເພື່ອການວາງແຜນ ແລະ ຈັດສັນງົບປະມານຂັ້ນແຂວງ",
+              bullets: [
+                "ການວິເຄາະຂໍ້ຈຳກັດດ້ານການເງິນ ແລະ ການກຳນົດບຸລິມະສິດລາຍຈ່າຍ",
+                "ການປະເມີນຜົນໄດ້ຮັບຂອງທາງເລືອກໃນການຈັດສັນງົບປະມານ ເພື່ອໃຫ້ສອດຄ່ອງກັບເປົ້າໝາຍການພັດທະນາ ແລະ ຊັບພະຍາກອນຂອງແຂວງ"
+              ],
+              speaker: "ທ່ານ ຈັນສີ ສາມະວົງ",
+              isBreak: false
+            },
+            { time: "15:00 – 15:15", title: "ພັກຜ່ອນດື່ມກາເຟ (Coffee Break)", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            {
+              time: "15:15 – 16:30",
+              title: "ການວິເຄາະນະໂຍບາຍການເງິນ ເພື່ອການວາງແຜນ ແລະ ຈັດສັນງົບປະມານຂັ້ນແຂວງ (ຕໍ່)",
+              bullets: [],
+              speaker: "ທ່ານ ຈັນສີ ສາມະວົງ",
+              isBreak: false
+            }
+          ]
+        },
+        {
+          id: "day3",
+          shortLabel: "ມື້ທີ 3",
+          dateLabel: "ພະຫັດ 10 ທັນວາ",
+          theme: "ມື້ທີ 3: ວັນພະຫັດ, 10 ທັນວາ 2026 — ການປະຍຸກໃຊ້ AI, ເຄື່ອງມືດິຈິທັລ ແລະ ທັກສະການວິເຄາະຂໍ້ມູນ",
+          sessions: [
+            {
+              time: "08:00 – 08:30",
+              title: "ລົງທະບຽນ ແລະ ກວດສອບຄວາມພ້ອມຂອງອຸປະກອນ (Laptop) / ບັນຊີ Gmail",
+              bullets: [],
+              speaker: "ກອງເລຂາ",
+              isBreak: false
+            },
+            {
+              time: "08:30 – 10:30",
+              title: "ບົດທີ 1: ສົ່ງເສີມການກຸ້ມຕົນເອງດ້ານງົບປະມານ & AI Mindset / ຄວາມປອດໄພ",
+              bullets: [
+                "ການສົ່ງເສີມການກຸ້ມຕົນເອງດ້ານງົບປະມານຂອງໜ່ວຍງານວິຊາການພາກລັດ",
+                "AI Mindset, ຂີດຄວາມສາມາດ ແລະ ຂໍ້ຈຳກັດຂອງ AI (Hallucination & ການຄິດໄລ່ຜິດ)",
+                "ເທັກນິກການປິດບັງຂໍ້ມູນລັບ (Data Anonymization) ແລະ ການຕັ້ງຄ່າປິດ Gemini Activity"
+              ],
+              speaker: "ທ່ານ ນ ອູຄຳ ອິນທະວົງ & ທ່ານ ພຸດສະຫວັນ ບຸບຜາວັນ",
+              isBreak: false
+            },
+            { time: "10:30 – 10:45", title: "ພັກຜ່ອນດື່ມກາເຟ (Coffee Break)", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            {
+              time: "10:45 – 12:00",
+              title: "ບົດທີ 2: Google Drive & NotebookLM ສຳລັບການຈັດລະບຽບ ແລະ ສັງເຄາະຂໍ້ມູນ",
+              bullets: [
+                "ການຈັດລະບຽບຖານຂໍ້ມູນເອກະສານ PDF, ກົດໝາຍ ແລະ ແຜນພັດທະນາໃນ Google Drive",
+                "ການນຳໃຊ້ NotebookLM ສະຫຼຸບ, ປຽບທຽບເອກະສານ ແລະ ສັງເຄາະຂໍ້ມູນແບບມີແຫຼ່ງອ້າງອີງ",
+                "ຫຼັກການນຳໃຊ້ AI ຢ່າງປອດໄພ ແລະ ມີຈັນຍາບັນ (AI Ethics & Data Privacy)"
+              ],
+              speaker: "ທ່ານ ພຸດສະຫວັນ ບຸບຜາວັນ",
+              isBreak: false
+            },
+            { time: "12:00 – 13:30", title: "ພັກຮັບປະທານອາຫານທ່ຽງ (Lunch Buffet)", bullets: [], speaker: "ໂຮງແຮມ ທະວີສຸກ", isBreak: true },
+            {
+              time: "13:30 – 15:00",
+              title: "ບົດທີ 3: Google Sheets & ການວິເຄາະຕົວເລກເສດຖະກິດ (Data-to-Insight)",
+              bullets: [
+                "ການທຳຄວາມສະອາດຂໍ້ມູນ (ແກ້ບັນຫາສະຫຼະພາສາລາວ ຳ/ໍາ, ຂໍ້ມູນຊ້ຳ, ຕົວໜັງສືປົນເລກ)",
+                "ສູດສຳຄັນ (SUMIFS, ການຄິດໄລ່ YoY %, ສັດສ່ວນ %) ແລະ ການໃຊ້ AI ຂຽນສູດ",
+                "ການນຳຕາຕະລາງຈາກ Sheets ປ້ອນໃຫ້ AI ອ່ານແນວໂນ້ມ ແລະ ຕັ້ງສົມມຸດຕິຖານ"
+              ],
+              speaker: "ທ່ານ ພຸດສະຫວັນ ບຸບຜາວັນ",
+              isBreak: false
+            },
+            { time: "15:00 – 15:15", title: "ພັກຜ່ອນດື່ມກາເຟ (Coffee Break)", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            {
+              time: "15:15 – 16:30",
+              title: "ບົດທີ 4: ໂຄງສ້າງ Prompt ມາດຕະຖານ, ການສ້າງ Gem & AI Audit",
+              bullets: [
+                "ຫຼັກການຂຽນຄຳສັ່ງ R-C-T-F, Few-Shot Prompting ແລະ ການສ້າງ Gemini Gem / Skill",
+                "Red-Team Audit: ໃຫ້ AI ກວດຫາຈຸດອ່ອນຂອງບົດວິເຄາະ ແລະ ກວດຕົວເລກ (Highlight & Verify)"
+              ],
+              speaker: "ທ່ານ ພຸດສະຫວັນ ບຸບຜາວັນ",
+              isBreak: false
+            }
+          ]
+        },
+        {
+          id: "day4",
+          shortLabel: "ມື້ທີ 4",
+          dateLabel: "ສຸກ 11 ທັນວາ",
+          theme: "ມື້ທີ 4: ວັນສຸກ, 11 ທັນວາ 2026 — ຮ່າງບົດວິເຄາະ, Capstone Project, ປະເມີນຜົນ & ພິທີປິດ",
+          sessions: [
+            { time: "08:00 – 08:30", title: "ລົງທະບຽນ & ທົບທວນບົດຮຽນມື້ທີ 3", bullets: [], speaker: "ກອງເລຂາ", isBreak: false },
+            {
+              time: "08:30 – 10:00",
+              title: "ບົດທີ 5: Workshop ຮ່າງບົດວິເຄາະເສດຖະກິດໃນ Google Docs & ວຽກຫ້ອງການ",
+              bullets: [
+                "ການປະກອບຮ່າງບົດວິເຄາະ 4 ພາກ (ສະພາບລວມ, ວິເຄາະສາເຫດ, ແນວໂນ້ມ, ຂໍ້ສະເໜີແນະ)",
+                "ການນຳໃຊ້ Google Docs (Voice Typing, Suggesting Mode, ການຈັດໜ້າ) ແລະ Gemini Skill “ບັນນາທິການບົດວິເຄາະເສດຖະກິດພາກລັດ”",
+                "ການນຳໃຊ້ AI ສ້າງໂຄງຮ່າງສະໄລນຳສະເໜີ, ສະຫຼຸບບົດບັນທຶກກອງປະຊຸມ ແລະ ຮ່າງໜັງສືທາງການ"
+              ],
+              speaker: "ທ່ານ ພຸດສະຫວັນ ບຸບຜາວັນ",
+              isBreak: false
+            },
+            { time: "10:00 – 10:15", title: "ພັກຜ່ອນດື່ມກາເຟ (Coffee Break)", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            {
+              time: "10:15 – 12:00",
+              title: "ບົດທີ 6: ພາກປະຕິບັດ Capstone Project Preparation",
+              bullets: [
+                "ແຕ່ລະແຂວງນຳໃຊ້ຂໍ້ມູນ ແລະ ເຄື່ອງມືທີ່ຮຽນມາຕະຫຼອດ 4 ວັນ ຮ່າງ “ບົດລາຍງານສະພາບ ແລະ ທ່າອ່ຽງເສດຖະກິດແຂວງ” (ຄວາມຍາວ 2–3 ໜ້າ)",
+                "ການເຊື່ອມໂຍງຂໍ້ມູນຕົວເລກຈາກ Google Sheets ເຂົ້າກັບບົດສະຫຼຸບນະໂຍບາຍຈາກ NotebookLM",
+                "ຄູຝຶກປະຈຳກຸ່ມໃຫ້ຄຳແນະນຳ ແລະ ຊ່ວຍຂັດເກົາເນື້ອໃນ"
+              ],
+              speaker: "ແບ່ງ 5 ກຸ່ມແຂວງ & ຄູຝຶກປະຈຳກຸ່ມ",
+              isBreak: false
+            },
+            { time: "12:00 – 13:30", title: "ພັກຮັບປະທານອາຫານທ່ຽງ (Lunch Buffet)", bullets: [], speaker: "ໂຮງແຮມ ທະວີສຸກ", isBreak: true },
+            {
+              time: "13:30 – 15:00",
+              title: "ບົດທີ 7: ການນຳສະເໜີຜົນງານ Capstone Presentation",
+              bullets: [
+                "ຕົວແທນແຕ່ລະແຂວງຂຶ້ນນຳສະເໜີບົດລາຍງານ (ແຂວງລະ 10–12 ນາທີ)",
+                "ຄະນະຊ່ຽວຊານ MRI ແລະ ຜູ້ເຂົ້າຮ່ວມປະກອບຄຳເຫັນ ແລະ ແລກປ່ຽນບົດຮຽນ"
+              ],
+              speaker: "5 ກຸ່ມແຂວງ & ຄະນະຊ່ຽວຊານ MRI",
+              isBreak: false
+            },
+            { time: "15:00 – 15:15", title: "ພັກຜ່ອນດື່ມກາເຟ (Coffee Break)", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: true },
+            {
+              time: "15:15 – 16:30",
+              title: "ບົດທີ 8: ການປະເມີນຜົນ & ພິທີປິດກອງປະຊຸມຝຶກອົບຮົມ",
+              bullets: [
+                "ຜູ້ເຂົ້າຮ່ວມຕອບແບບປະເມີນຜົນຜ່ານ Google Forms",
+                "ສະຫຼຸບຕີລາຄາ, ມອບໃບຢັ້ງຢືນ ແລະ ກ່າວປິດກອງປະຊຸມຢ່າງເປັນທາງການ"
+              ],
+              speaker: "ຄະນະປະທານ & ສະຖາບັນ MRI",
+              isBreak: false
+            }
+          ]
+        },
+        {
+          id: "day5",
+          shortLabel: "ເດີນທາງກັບ",
+          dateLabel: "ເສົາ 12 ທັນວາ",
+          theme: "ວັນເສົາ, 12 ທັນວາ 2026 — ວັນເດີນທາງກັບຂອງທຸກພາກສ່ວນ",
+          sessions: [
+            { time: "07:00 – 08:30", title: "ກະກຽມເຄື່ອງ & Check-out ອອກຈາກທີ່ພັກຂອງທ່ານ", bullets: [], speaker: "ຜູ້ເຂົ້າຮ່ວມທຸກພາກສ່ວນ", isBreak: true },
+            { time: "08:30 – 12:00", title: "ເດີນທາງກັບຄືນນະຄອນຫຼວງວຽງຈັນ ແລະ ບັນດາແຂວງໂດຍສະຫວັດດີພາບ", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: false }
+          ]
+        }
+      ],
+
+      // ລາຍການກຽມຄວາມພ້ອມຂອງຜູ້ຝຶກອົບຮົມ
+      checklistGroups: [
+        {
+          title: "💻 ອຸປະກອນ ແລະ ບັນຊີດິຈິທັລ",
+          items: [
+            { id: "laptop", text: "ຄອມພິວເຕີ Laptop ພ້ອມສາຍສາກ (ຈຳເປັນສຳລັບມື້ທີ 3–4 ແລະ Capstone)" },
+            { id: "gmail", text: "ບັນຊີ Gmail ທີ່ໃຊ້ງານໄດ້ຕົວຈິງ (ທົດສອບ Login ແລະ ຈື່ລະຫັດຜ່ານມາກ່ອນ)" },
+            { id: "mouse", text: "ເມົ້າສ໌ (Mouse) ຫຼື ປລັກຕໍ່ພ່ວງສຳລັບໃຊ້ໃນຫ້ອງປະຊຸມ" }
+          ]
+        },
+        {
+          title: "📊 ຂໍ້ມູນສຳລັບ Capstone Project",
+          items: [
+            { id: "prov_report", text: "ບົດລາຍງານສະພາບເສດຖະກິດ-ສັງຄົມ ປະຈຳປີ ຫຼື 9 ເດືອນ ຂອງແຂວງຕົນເອງ (PDF/Word)" },
+            { id: "prov_excel", text: "ຂໍ້ມູນຕົວເລກສະຖິຕິ/ງົບປະມານ/ລາຄາສິນຄ້າຂອງແຂວງ (ໄຟລ໌ Excel) ເພື່ອວິເຄາະໃນ Google Sheets" }
+          ]
+        },
+        {
+          title: "🏨 ທີ່ພັກ & ການກຽມຄວາມພ້ອມເຂົ້າຮ່ວມ",
+          items: [
+            { id: "hotel_self", text: "ຈອງ/ຊອກທີ່ພັກໃນເມືອງວັງວຽງຕາມອັດທະຍາໃສ (ແນະນຳໃກ້ ໂຮງແຮມ ທະວີສຸກ ເພື່ອສະດວກເດີນທາງເຂົ້າຫ້ອງປະຊຸມ)" },
+            { id: "drive_docs", text: "ເປີດເບິ່ງ/ດາວໂຫຼດເອກະສານປະກອບການຝຶກອົບຮົມຈາກລິ້ງ Google Drive ດ້ານລຸ່ມ" },
+            { id: "verify_name", text: "ກວດສອບຊື່-ນາມສະກຸນ ແລະ ຕຳແໜ່ງໃຫ້ຖືກຕ້ອງສຳລັບໃບຢັ້ງຢືນ (ບໍ່ຕ້ອງນຳເອກະສານການເງິນມາສະສາງ)" }
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================================
+       APPLICATION LOGIC
+       ========================================================================= */
+    const STORAGE_KEY_PROV = "laostat2_selected_province";
+    const STORAGE_KEY_CHECKS = "laostat2_trainee_checklist";
+
+    function fmtLAK(num) {
+      return Number(num || 0).toLocaleString("en-US") + " ₭";
+    }
+
+    function renderCountdown() {
+      const el = document.getElementById("countdown-text");
+      const now = new Date();
+      const checkin = new Date(CONFIG.checkinDateISO);
+      const start = new Date(CONFIG.trainingStartISO);
+      const diffCheckin = Math.ceil((checkin.setHours(0,0,0,0) - new Date(now).setHours(0,0,0,0)) / 86400000);
+
+      if (diffCheckin > 1) {
+        el.textContent = `ອີກ ${diffCheckin} ວັນ ຮອດມື້ເດີນທາງເຂົ້າ (7 ທັນວາ)`;
+      } else if (diffCheckin === 1) {
+        el.textContent = "ມື້ອື່ນແມ່ນວັນເດີນທາງເຂົ້າພັກ!";
+      } else if (diffCheckin === 0) {
+        el.textContent = "ມື້ນີ້ແມ່ນວັນເດີນທາງເຂົ້າ Check-in 13:30";
+      } else if (now <= new Date("2026-12-11T17:00:00+07:00")) {
+        el.textContent = "ກຳລັງດຳເນີນການຝຶກອົບຮົມທີ່ວັງວຽງ";
+      } else {
+        el.textContent = "ສຳເລັດການຝຶກອົບຮົມແລ້ວ";
+      }
+      document.getElementById("hero-update-pill").textContent = `📢 ອັບເດດລ່າສຸດ: ${CONFIG.lastUpdatedText}`;
+      document.getElementById("version-badge").textContent = `ສະບັບອັບເດດ ${CONFIG.lastUpdatedText}`;
+      document.getElementById("hotel-map-btn").href = CONFIG.hotelMapUrl;
+    }
+
+    function renderUpdates() {
+      const box = document.getElementById("updates-container");
+      box.innerHTML = CONFIG.updates.map(u => `
+        <div class="update-item ${u.style || ""}">
+          <div class="update-dot">${u.icon}</div>
+          <div>
+            <h4>${u.title}</h4>
+            <p>${u.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderProvinceSelector() {
+      const saved = localStorage.getItem(STORAGE_KEY_PROV) || CONFIG.provinces[0].id;
+      const pillsBox = document.getElementById("province-pills");
+
+      pillsBox.innerHTML = CONFIG.provinces.map(p => `
+        <button type="button" class="prov-btn ${p.id === saved ? "active" : ""}" data-id="${p.id}">
+          ${p.name}
+        </button>
+      `).join("");
+
+      pillsBox.querySelectorAll(".prov-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          localStorage.setItem(STORAGE_KEY_PROV, btn.dataset.id);
+          pillsBox.querySelectorAll(".prov-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderProvinceDetail(btn.dataset.id);
+        });
+      });
+
+      renderProvinceDetail(saved);
+    }
+
+    function renderProvinceDetail(provId) {
+      const p = CONFIG.provinces.find(x => x.id === provId) || CONFIG.provinces[0];
+      const panel = document.getElementById("allowance-panel");
+      const perDiemTotal = p.perDiemMeeting + p.perDiemTravel;
+      const perDiemPlusHotel = perDiemTotal + p.hotelAllowance;
+      const totalFuelTeam = p.travelFuelTeam + p.adminFuelTeam;
+      const avgFuelPerPerson = Math.round(totalFuelTeam / p.participants);
+      const totalCashPerPersonExact = perDiemPlusHotel + avgFuelPerPerson;
+
+      if (p.isCentral) {
+        panel.innerHTML = `
+          <div class="allowance-header">
+            <h3>📍 ລາຍລະອຽດສິດປະໂຫຍດ: ${p.name}</h3>
+            <span class="badge badge-navy">${p.participants} ທ່ານ • ໄລຍະທາງ ${p.distanceKm} km</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">ເບ້ຍລ້ຽງ + ຄ່າພັກເຊົາ (ຕໍ່ 1 ທ່ານ)</div>
+              <div class="kpi-value">${fmtLAK(perDiemPlusHotel)}</div>
+              <div class="kpi-sub">ເບ້ຍລ້ຽງ ${fmtLAK(perDiemTotal)} (5×175k + 2×250k) + ຄ່າພັກ ${fmtLAK(p.hotelAllowance)} (6×350k)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">ຄ່ານ້ຳມັນລົດນຳພາຄະນະ (1 ຄັນ)</div>
+              <div class="kpi-value">${fmtLAK(p.travelFuelTeam)}</div>
+              <div class="kpi-sub">${p.distanceKm} km (ອັດຕາ ${p.kmPerLiter} km/L, ໄປ-ກັບ ${p.litersOneWay * 2} L)</div>
+            </div>
+            <div class="kpi cash-total">
+              <div class="kpi-label">ລວມເງິນສົດຮັບຕໍ່ 1 ທ່ານ (ສຳລັບວິຊາການ)</div>
+              <div class="kpi-value">${fmtLAK(p.envelopePerPerson)}</div>
+              <div class="kpi-sub">ຫົວໜ້າຄະນະ (ລວມນ້ຳມັນ 1 ຄັນ): ${fmtLAK(p.envelopePerPerson + p.travelFuelTeam)}</div>
+            </div>
+          </div>
+          <div class="notice-box notice-teal" style="margin-bottom:10px;">
+            <strong>🏨 ທີ່ພັກ:</strong> ຄ່າຫ້ອງພັກ (${fmtLAK(p.hotelAllowance)}) ໄດ້ລວມໃນຍອດເງິນສົດແລ້ວ — ໃຫ້ຜູ້ຝຶກອົບຮົມຊອກຫາທີ່ພັກຕາມອັດທະຍາໃສ.
+          </div>
+          <div class="notice-box notice-gold">
+            <strong>✅ ບໍ່ຕ້ອງການເອກະສານດ້ານການເງິນ:</strong> ບໍ່ຕ້ອງນຳໃບບິນໂຮງແຮມ ຫຼື ເອກະສານການເງິນມາສະສາງ — ສາມາດມາເຊັນຮັບເງິນສົດໄດ້ເລີຍ ໂດຍບໍ່ຕ້ອງການເອກະສານຢັ້ງຢືນ.
+          </div>
+        `;
+        return;
+      }
+
+      panel.innerHTML = `
+        <div class="allowance-header">
+          <h3>📍 ລາຍລະອຽດສິດປະໂຫຍດ: ${p.name}</h3>
+          <span class="badge badge-navy">${p.participants} ທ່ານ • ລົດ ${p.cars} ຄັນ • ໄລຍະທາງ ${p.distanceKm} km</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">ເບ້ຍລ້ຽງ + ຄ່າພັກເຊົາ (ຕໍ່ 1 ທ່ານ)</div>
+            <div class="kpi-value">${fmtLAK(perDiemPlusHotel)}</div>
+            <div class="kpi-sub">ເບ້ຍລ້ຽງ ${fmtLAK(perDiemTotal)} + ຄ່າພັກ ${fmtLAK(p.hotelAllowance)} (ຊອກທີ່ພັກຕາມອັດທະຍາໃສ)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">ຄ່ານ້ຳມັນລວມທັງແຂວງ (${p.cars} ຄັນ)</div>
+            <div class="kpi-value">${fmtLAK(totalFuelTeam)}</div>
+            <div class="kpi-sub">ເດີນທາງ ${fmtLAK(p.travelFuelTeam)} + ບໍລິຫານ ${fmtLAK(p.adminFuelTeam)} (ສະເລ່ຍ ${fmtLAK(avgFuelPerPerson)}/ທ່ານ)</div>
+          </div>
+          <div class="kpi cash-total">
+            <div class="kpi-label">ລວມຮັບເງິນສົດຕົວຈິງ/ທ່ານ (ລວມຄ່າພັກແລ້ວ)</div>
+            <div class="kpi-value">${fmtLAK(p.envelopePerPerson)}</div>
+            <div class="kpi-sub">ຍອດຄຳນວນເຕັມ ${fmtLAK(totalCashPerPersonExact)} (ໃສ່ຊອງປັດເສດລົງ 5,000 ₭)</div>
+          </div>
+        </div>
+        <div class="notice-box notice-teal" style="margin-bottom:10px;">
+          <strong>🏨 ທີ່ພັກຕາມອັດທະຍາໃສ:</strong> ຄ່າຫ້ອງພັກ (${fmtLAK(p.hotelAllowance)}/ທ່ານ) ໄດ້ລວມເຂົ້າໃນຍອດເງິນສົດດ້ານເທິງແລ້ວ — ໃຫ້ຜູ້ຝຶກອົບຮົມຊອກຫາ ແລະ ຈອງທີ່ພັກໄດ້ເລີຍຕາມອັດທະຍາໃສ.
+        </div>
+        <div class="notice-box notice-gold">
+          <strong>✅ ບໍ່ຕ້ອງການເອກະສານດ້ານການເງິນ:</strong> ບໍ່ຕ້ອງນຳໃບບິນໂຮງແຮມ, ໃບບິນນ້ຳມັນ ຫຼື ເອກະສານຢັ້ງຢືນດ້ານການເງິນມາສະສາງ — ສາມາດມາເຊັນຮັບເງິນສົດໄດ້ເລີຍໃນມື້ເລີ່ມ ຫຼື ມື້ປິດຝຶກອົບຮົມ. (ອີງຕາມລາຄານ້ຳມັນ 34,110 ກີບ/ລິດ, ອັດຕາ ${p.kmPerLiter} km/L, ໄປ-ກັບ ${p.litersOneWay * 2} L/ຄັນ).
+        </div>
+      `;
+    }
+
+    function renderAgenda() {
+      const tabsBox = document.getElementById("day-tabs");
+      const contentBox = document.getElementById("agenda-content");
+      let activeDay = "day1";
+
+      function draw() {
+        tabsBox.innerHTML = CONFIG.agendaDays.map(d => `
+          <button type="button" class="day-tab ${d.id === activeDay ? "active" : ""}" data-day="${d.id}">
+            <span class="dt-label">${d.shortLabel}</span>
+            <span class="dt-date">${d.dateLabel}</span>
+          </button>
+        `).join("");
+
+        tabsBox.querySelectorAll(".day-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeDay = btn.dataset.day;
+            draw();
+          });
+        });
+
+        const dayObj = CONFIG.agendaDays.find(d => d.id === activeDay) || CONFIG.agendaDays[0];
+        contentBox.innerHTML = `
+          <div class="agenda-day-banner">${dayObj.theme}</div>
+          <div class="agenda-list">
+            ${dayObj.sessions.map(s => `
+              <div class="agenda-row ${s.isBreak ? "is-break" : ""}">
+                <div class="agenda-time">🕒 ${s.time}</div>
+                <div class="agenda-body">
+                  <h4>${s.title}</h4>
+                  ${s.bullets && s.bullets.length ? `
+                    <ul class="agenda-bullets">
+                      ${s.bullets.map(b => `<li>${b}</li>`).join("")}
+                    </ul>
+                  ` : ""}
+                  <span class="agenda-speaker">👤 ${s.speaker}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      draw();
+    }
+
+    function renderChecklist() {
+      const grid = document.getElementById("checklist-grid");
+      let checkedMap = {};
+      try {
+        checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKS) || "{}");
+      } catch (e) { checkedMap = {}; }
+
+      const allIds = CONFIG.checklistGroups.flatMap(g => g.items.map(i => i.id));
+
+      function updateProgress() {
+        const done = allIds.filter(id => !!checkedMap[id]).length;
+        const pct = allIds.length ? Math.round((done / allIds.length) * 100) : 0;
+        document.getElementById("progress-fill").style.width = pct + "%";
+        document.getElementById("progress-text").textContent = `${done} / ${allIds.length} ລາຍການ (${pct}%)`;
+      }
+
+      grid.innerHTML = CONFIG.checklistGroups.map(g => `
+        <div class="prep-group">
+          <h4>${g.title}</h4>
+          ${g.items.map(item => {
+            const isChecked = !!checkedMap[item.id];
+            return `
+              <label class="check-item ${isChecked ? "checked" : ""}">
+                <input type="checkbox" data-check-id="${item.id}" ${isChecked ? "checked" : ""} />
+                <span>${item.text}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          const id = cb.dataset.checkId;
+          checkedMap[id] = cb.checked;
+          localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checkedMap));
+          cb.closest(".check-item").classList.toggle("checked", cb.checked);
+          updateProgress();
+        });
+      });
+
+      document.getElementById("reset-checklist-btn").addEventListener("click", () => {
+        checkedMap = {};
+        localStorage.removeItem(STORAGE_KEY_CHECKS);
+        grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+          cb.closest(".check-item").classList.remove("checked");
+        });
+        updateProgress();
+      });
+
+      updateProgress();
+    }
+
+    function renderResources() {
+      const L = CONFIG.links;
+      const box = document.getElementById("resources-grid");
+
+      const driveCard = `
+        <div class="res-card">
+          <div>
+            <h4>📂 ຄັງເອກະສານ ແລະ ສະໄລການສອນ</h4>
+            <p>ໂຟນເດີ: <strong>${L.googleDriveLabel || "Google Drive"}</strong> — ລວມວາລະ, ຄູ່ມື Google Tools &amp; Gemini AI, ຕົວຢ່າງຂໍ້ມູນຝຶກປະຕິບັດ ແລະ ແມ່ແບບ Capstone (ບໍ່ລວມເອກະສານດ້ານການເງິນ).</p>
+          </div>
+          <div>
+            <a href="${L.googleDriveUrl}" target="_blank" rel="noopener" class="btn btn-teal">📂 ເປີດ Google Drive</a>
+          </div>
+        </div>
+      `;
+
+      const contactCards = (L.contacts || []).map(c => `
+        <div class="res-card">
+          <div>
+            <h4>📞 ${c.name}</h4>
+            <p>${c.role}</p>
+            <p style="margin-top:6px;font-weight:800;font-size:1rem;color:var(--primary);">${c.phoneDisplay}</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="${c.telHref}" class="btn btn-primary">📞 ໂທອອກ</a>
+            <a href="${c.waHref}" target="_blank" rel="noopener" class="btn btn-outline">💬 WhatsApp</a>
+          </div>
+        </div>
+      `).join("");
+
+      const optionalWa = L.whatsappGroupUrl ? `
+        <div class="res-card">
+          <div>
+            <h4>💬 ກຸ່ມແຈ້ງຂ່າວຜູ້ເຂົ້າຮ່ວມ (WhatsApp)</h4>
+            <p>ຊ່ອງທາງຮັບການແຈ້ງເຕືອນປະຈຳວັນ ແລະ ລິ້ງຝຶກອົບຮົມໜ້າງານ.</p>
+          </div>
+          <div><a href="${L.whatsappGroupUrl}" target="_blank" rel="noopener" class="btn btn-primary">💬 ເຂົ້າກຸ່ມ WhatsApp</a></div>
+        </div>
+      ` : "";
+
+      const optionalForm = L.preSurveyUrl ? `
+        <div class="res-card">
+          <div>
+            <h4>📝 ແບບຟອມລົງທະບຽນ &amp; ປະເມີນຜົນ</h4>
+            <p>ກວດສອບລາຍຊື່ຜູ້ເຂົ້າຮ່ວມ ຫຼື ຕອບແບບປະເມີນຜົນ.</p>
+          </div>
+          <div><a href="${L.preSurveyUrl}" target="_blank" rel="noopener" class="btn btn-outline">📝 ເປີດແບບຟອມ</a></div>
+        </div>
+      ` : "";
+
+      box.innerHTML = driveCard + contactCards + optionalWa + optionalForm;
+    }
+
+    // Initialize Page
+    renderCountdown();
+    renderUpdates();
+    renderProvinceSelector();
+    renderAgenda();
+    renderChecklist();
+    renderResources();
+  </script>
+</body>
+</html>
