@@ -455,6 +455,44 @@
       color: #78350f;
     }
 
+    .breakdown-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .breakdown-table th,
+    .breakdown-table td {
+      padding: 9px 13px;
+      border-bottom: 1px solid #edf2f7;
+      text-align: left;
+    }
+    .breakdown-table th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .breakdown-table td.amt {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .breakdown-table tr.row-total td {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      border-bottom: none;
+    }
+    .breakdown-table tr:last-child td { border-bottom: none; }
+
     /* Agenda Tabs */
     .day-tabs {
       display: flex;
@@ -708,12 +746,12 @@
       <div class="hero-grid">
         <div class="hero-stat">
           <div class="hero-stat-label">📅 ວັນເດີນທາງເຂົ້າ – ອອກ</div>
-          <div class="hero-stat-val">7 – 12 ທັນວາ 2026</div>
+          <div class="hero-stat-val">6 – 11 ທັນວາ 2026</div>
           <div class="hero-stat-sub" id="countdown-text">ກຳລັງຄິດໄລ່...</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-label">🎓 ວັນຝຶກອົບຮົມຕົວຈິງ (4 ວັນເຕັມ)</div>
-          <div class="hero-stat-val">8 – 11 ທັນວາ 2026</div>
+          <div class="hero-stat-val">7 – 10 ທັນວາ 2026</div>
           <div class="hero-stat-sub">ເວລາ 08:00 – 16:30 ໂມງ</div>
         </div>
         <div class="hero-stat">
@@ -757,17 +795,17 @@
       <div class="timeline-cards">
         <div class="t-card">
           <div class="t-card-tag">ມື້ເດີນທາງເຂົ້າ</div>
-          <div class="t-card-date">ວັນຈັນ, 7 ທັນວາ 2026</div>
+          <div class="t-card-date">ວັນອາທິດ, 6 ທັນວາ 2026</div>
           <p><strong>13:30 – 17:00:</strong> ຜູ້ເຂົ້າຮ່ວມຈາກສູນກາງ ແລະ 5 ແຂວງ ເດີນທາງຮອດເມືອງວັງວຽງ ແລະ ເຂົ້າພັກຕາມທີ່ພັກທີ່ແຕ່ລະທ່ານເລືອກໄວ້.</p>
         </div>
         <div class="t-card">
           <div class="t-card-tag">ໄລຍະຝຶກອົບຮົມ (4 ວັນເຕັມ)</div>
-          <div class="t-card-date">ວັນຄານ 8 – ວັນສຸກ 11 ທັນວາ</div>
+          <div class="t-card-date">ວັນຈັນ 7 – ວັນພະຫັດ 10 ທັນວາ</div>
           <p><strong>08:00 – 16:30:</strong> ຝຶກອົບຮົມທີ່ <strong>ໂຮງແຮມ ທະວີສຸກ</strong>. ລົງທະບຽນ 08:00, ເລີ່ມ 08:30. ລວມອາຫານທ່ຽງ (Lunch Buffet) ແລະ ກາເຟເຊົ້າ-ບ່າຍ.</p>
         </div>
         <div class="t-card">
           <div class="t-card-tag">ມື້ເດີນທາງກັບ</div>
-          <div class="t-card-date">ວັນເສົາ, 12 ທັນວາ 2026</div>
+          <div class="t-card-date">ວັນສຸກ, 11 ທັນວາ 2026</div>
           <p><strong>07:00 – 08:30:</strong> Check-out ອອກຈາກທີ່ພັກຂອງທ່ານ.<br><strong>08:30 – 12:00:</strong> ເດີນທາງກັບຄືນທ້ອງຖິ່ນໂດຍສະຫວັດດີພາບ.</p>
         </div>
       </div>
@@ -842,7 +880,7 @@
 
   <footer class="footer">
     <div>ສະຖາບັນຄົ້ນຄວ້າເສດຖະກິດມະຫາພາກ (MRI), ສວສສຊ &amp; ໂຄງການສ້າງຄວາມສາມາດລະບົບສະຖິຕິແຫ່ງຊາດ ໄລຍະ II (LAOSTAT II)</div>
-    <div style="margin-top:4px;">ວັງວຽງ, ແຂວງວຽງຈັນ • 7 – 12 ທັນວາ 2026</div>
+    <div style="margin-top:4px;">ວັງວຽງ, ແຂວງວຽງຈັນ • 6 – 11 ທັນວາ 2026</div>
   </footer>
 
   <script>
@@ -851,8 +889,8 @@
        ========================================================================= */
     const CONFIG = {
       lastUpdatedText: "03 ທັນວາ 2026",
-      checkinDateISO: "2026-12-07T13:30:00+07:00",
-      trainingStartISO: "2026-12-08T08:00:00+07:00",
+      checkinDateISO: "2026-12-06T13:30:00+07:00",
+      trainingStartISO: "2026-12-07T08:00:00+07:00",
       hotelMapUrl: "https://www.google.com/maps/place//@18.9147374,102.4503697,1757m/data=!3m1!1e3!4m6!1m5!3m4!2zMTjCsDU0JzM1LjMiTiAxMDLCsDI3JzI4LjkiRQ!8m2!3d18.9098019!4d102.458028?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
 
       // ລິ້ງສຳຄັນ ແລະ ຂໍ້ມູນຕິດຕໍ່ (ແກ້ໄຂ URL ແລະ ເບີໂທໄດ້ທີ່ນີ້ເລີຍ)
@@ -891,7 +929,7 @@
           style: "teal",
           icon: "🗓️",
           title: "ກຳນົດການເດີນທາງ & ຝຶກອົບຮົມ 4 ວັນເຕັມ (ຫ້ອງປະຊຸມ ໂຮງແຮມ ທະວີສຸກ)",
-          desc: "ເດີນທາງເຂົ້າວັນຈັນ 7 ທັນວາ (13:30–17:00), ຝຶກອົບຮົມເຕັມ 4 ວັນ 8–11 ທັນວາ (08:00–16:30) ທີ່ ໂຮງແຮມ ທະວີສຸກ, ແລະ ເດີນທາງກັບວັນເສົາ 12 ທັນວາ (ຕອນເຊົ້າ)."
+          desc: "ເດີນທາງເຂົ້າວັນອາທິດ 6 ທັນວາ (13:30–17:00), ຝຶກອົບຮົມເຕັມ 4 ວັນ 7–10 ທັນວາ (08:00–16:30) ທີ່ ໂຮງແຮມ ທະວີສຸກ, ແລະ ເດີນທາງກັບວັນສຸກ 11 ທັນວາ (ຕອນເຊົ້າ)."
         },
         {
           style: "",
@@ -1001,8 +1039,8 @@
         {
           id: "day0",
           shortLabel: "ເດີນທາງເຂົ້າ",
-          dateLabel: "ຈັນ 7 ທັນວາ",
-          theme: "ວັນຈັນ, 7 ທັນວາ 2026 — ວັນເດີນທາງຂອງຄະນະສູນກາງ ແລະ 5 ແຂວງເປົ້າໝາຍ",
+          dateLabel: "ອາທິດ 6 ທັນວາ",
+          theme: "ວັນອາທິດ, 6 ທັນວາ 2026 — ວັນເດີນທາງຂອງຄະນະສູນກາງ ແລະ 5 ແຂວງເປົ້າໝາຍ",
           sessions: [
             {
               time: "13:30 – 17:00",
@@ -1020,8 +1058,8 @@
         {
           id: "day1",
           shortLabel: "ມື້ທີ 1",
-          dateLabel: "ຄານ 8 ທັນວາ",
-          theme: "ມື້ທີ 1: ວັນຄານ, 8 ທັນວາ 2026 — ພາບລວມເສດຖະກິດມະຫາພາກ ແລະ ແຫຼ່ງຂໍ້ມູນສະຖິຕິ",
+          dateLabel: "ຈັນ 7 ທັນວາ",
+          theme: "ມື້ທີ 1: ວັນຈັນ, 7 ທັນວາ 2026 — ພາບລວມເສດຖະກິດມະຫາພາກ ແລະ ແຫຼ່ງຂໍ້ມູນສະຖິຕິ",
           sessions: [
             { time: "08:00 – 08:30", title: "ລົງທະບຽນຜູ້ເຂົ້າຮ່ວມ (Registration)", bullets: [], speaker: "ກອງເລຂາ", isBreak: false },
             {
@@ -1073,8 +1111,8 @@
         {
           id: "day2",
           shortLabel: "ມື້ທີ 2",
-          dateLabel: "ພຸດ 9 ທັນວາ",
-          theme: "ມື້ທີ 2: ວັນພຸດ, 9 ທັນວາ 2026 — ການວິເຄາະແຫຼ່ງການເຕີບໂຕ ແລະ ໂຄງສ້າງຂະແໜງການ",
+          dateLabel: "ອັງຄານ 8 ທັນວາ",
+          theme: "ມື້ທີ 2: ວັນອັງຄານ, 8 ທັນວາ 2026 — ການວິເຄາະແຫຼ່ງການເຕີບໂຕ ແລະ ໂຄງສ້າງຂະແໜງການ",
           sessions: [
             { time: "08:00 – 08:30", title: "ລົງທະບຽນ & ທົບທວນເນື້ອໃນມື້ທີ 1", bullets: [], speaker: "ກອງເລຂາ", isBreak: false },
             { time: "08:30 – 10:00", title: "ຄວາມຮູ້ກ່ຽວກັບອັດຕາແລກປ່ຽນ ແລະ ເສດຖະກິດລາວ", bullets: [], speaker: "ທ່ານ ສົມສະນິດ ຈັນທະວົງສີ", isBreak: false },
@@ -1104,8 +1142,8 @@
         {
           id: "day3",
           shortLabel: "ມື້ທີ 3",
-          dateLabel: "ພະຫັດ 10 ທັນວາ",
-          theme: "ມື້ທີ 3: ວັນພະຫັດ, 10 ທັນວາ 2026 — ການປະຍຸກໃຊ້ AI, ເຄື່ອງມືດິຈິທັລ ແລະ ທັກສະການວິເຄາະຂໍ້ມູນ",
+          dateLabel: "ພຸດ 9 ທັນວາ",
+          theme: "ມື້ທີ 3: ວັນພຸດ, 9 ທັນວາ 2026 — ການປະຍຸກໃຊ້ AI, ເຄື່ອງມືດິຈິທັລ ແລະ ທັກສະການວິເຄາະຂໍ້ມູນ",
           sessions: [
             {
               time: "08:00 – 08:30",
@@ -1165,8 +1203,8 @@
         {
           id: "day4",
           shortLabel: "ມື້ທີ 4",
-          dateLabel: "ສຸກ 11 ທັນວາ",
-          theme: "ມື້ທີ 4: ວັນສຸກ, 11 ທັນວາ 2026 — ຮ່າງບົດວິເຄາະ, Capstone Project, ປະເມີນຜົນ & ພິທີປິດ",
+          dateLabel: "ພະຫັດ 10 ທັນວາ",
+          theme: "ມື້ທີ 4: ວັນພະຫັດ, 10 ທັນວາ 2026 — ຮ່າງບົດວິເຄາະ, Capstone Project, ປະເມີນຜົນ & ພິທີປິດ",
           sessions: [
             { time: "08:00 – 08:30", title: "ລົງທະບຽນ & ທົບທວນບົດຮຽນມື້ທີ 3", bullets: [], speaker: "ກອງເລຂາ", isBreak: false },
             {
@@ -1219,8 +1257,8 @@
         {
           id: "day5",
           shortLabel: "ເດີນທາງກັບ",
-          dateLabel: "ເສົາ 12 ທັນວາ",
-          theme: "ວັນເສົາ, 12 ທັນວາ 2026 — ວັນເດີນທາງກັບຂອງທຸກພາກສ່ວນ",
+          dateLabel: "ສຸກ 11 ທັນວາ",
+          theme: "ວັນສຸກ, 11 ທັນວາ 2026 — ວັນເດີນທາງກັບຂອງທຸກພາກສ່ວນ",
           sessions: [
             { time: "07:00 – 08:30", title: "ກະກຽມເຄື່ອງ & Check-out ອອກຈາກທີ່ພັກຂອງທ່ານ", bullets: [], speaker: "ຜູ້ເຂົ້າຮ່ວມທຸກພາກສ່ວນ", isBreak: true },
             { time: "08:30 – 12:00", title: "ເດີນທາງກັບຄືນນະຄອນຫຼວງວຽງຈັນ ແລະ ບັນດາແຂວງໂດຍສະຫວັດດີພາບ", bullets: [], speaker: "ທຸກພາກສ່ວນ", isBreak: false }
@@ -1274,12 +1312,12 @@
       const diffCheckin = Math.ceil((checkin.setHours(0,0,0,0) - new Date(now).setHours(0,0,0,0)) / 86400000);
 
       if (diffCheckin > 1) {
-        el.textContent = `ອີກ ${diffCheckin} ວັນ ຮອດມື້ເດີນທາງເຂົ້າ (7 ທັນວາ)`;
+        el.textContent = `ອີກ ${diffCheckin} ວັນ ຮອດມື້ເດີນທາງເຂົ້າ (6 ທັນວາ)`;
       } else if (diffCheckin === 1) {
         el.textContent = "ມື້ອື່ນແມ່ນວັນເດີນທາງເຂົ້າພັກ!";
       } else if (diffCheckin === 0) {
         el.textContent = "ມື້ນີ້ແມ່ນວັນເດີນທາງເຂົ້າ Check-in 13:30";
-      } else if (now <= new Date("2026-12-11T17:00:00+07:00")) {
+      } else if (now <= new Date("2026-12-10T17:00:00+07:00")) {
         el.textContent = "ກຳລັງດຳເນີນການຝຶກອົບຮົມທີ່ວັງວຽງ";
       } else {
         el.textContent = "ສຳເລັດການຝຶກອົບຮົມແລ້ວ";
@@ -1330,34 +1368,48 @@
       const perDiemTotal = p.perDiemMeeting + p.perDiemTravel;
       const perDiemPlusHotel = perDiemTotal + p.hotelAllowance;
       const totalFuelTeam = p.travelFuelTeam + p.adminFuelTeam;
-      const avgFuelPerPerson = Math.round(totalFuelTeam / p.participants);
+      const travelFuelPerPerson = Math.round(p.travelFuelTeam / p.participants);
+      const adminFuelPerPerson = Math.round(p.adminFuelTeam / p.participants);
+      const avgFuelPerPerson = travelFuelPerPerson + adminFuelPerPerson;
       const totalCashPerPersonExact = perDiemPlusHotel + avgFuelPerPerson;
+      const totalTeamExact = (perDiemPlusHotel * p.participants) + totalFuelTeam;
 
       if (p.isCentral) {
         panel.innerHTML = `
           <div class="allowance-header">
-            <h3>📍 ລາຍລະອຽດສິດປະໂຫຍດ: ${p.name}</h3>
+            <h3>📍 ລາຍລະອຽດສິດປະໂຫຍດ (ຄິດໄລ່ຕາມ Excel): ${p.name}</h3>
             <span class="badge badge-navy">${p.participants} ທ່ານ • ໄລຍະທາງ ${p.distanceKm} km</span>
           </div>
           <div class="kpi-grid">
             <div class="kpi">
-              <div class="kpi-label">ເບ້ຍລ້ຽງ + ຄ່າພັກເຊົາ (ຕໍ່ 1 ທ່ານ)</div>
+              <div class="kpi-label">ອັດຕາກິນ + ຄ່າພັກເຊົາ (ຕໍ່ 1 ທ່ານ)</div>
               <div class="kpi-value">${fmtLAK(perDiemPlusHotel)}</div>
-              <div class="kpi-sub">ເບ້ຍລ້ຽງ ${fmtLAK(perDiemTotal)} (5×175k + 2×250k) + ຄ່າພັກ ${fmtLAK(p.hotelAllowance)} (6×350k)</div>
+              <div class="kpi-sub">ກິນມື້ປະຊຸມ ${fmtLAK(p.perDiemMeeting)} + ເດີນທາງ ${fmtLAK(p.perDiemTravel)} + ພັກ ${fmtLAK(p.hotelAllowance)}</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">ຄ່ານ້ຳມັນລົດນຳພາຄະນະ (1 ຄັນ)</div>
               <div class="kpi-value">${fmtLAK(p.travelFuelTeam)}</div>
-              <div class="kpi-sub">${p.distanceKm} km (ອັດຕາ ${p.kmPerLiter} km/L, ໄປ-ກັບ ${p.litersOneWay * 2} L)</div>
+              <div class="kpi-sub">${p.distanceKm} km (ອັດຕາ ${p.kmPerLiter} km/L, ໄປ-ກັບ ${p.litersOneWay * 2} L × 34,110 ₭/L)</div>
             </div>
             <div class="kpi cash-total">
-              <div class="kpi-label">ລວມເງິນສົດຮັບຕໍ່ 1 ທ່ານ (ສຳລັບວິຊາການ)</div>
+              <div class="kpi-label">ລວມເງິນສົດຮັບຕໍ່ 1 ທ່ານ (ຄະນະ/ວິຊາການ)</div>
               <div class="kpi-value">${fmtLAK(p.envelopePerPerson)}</div>
               <div class="kpi-sub">ຫົວໜ້າຄະນະ (ລວມນ້ຳມັນ 1 ຄັນ): ${fmtLAK(p.envelopePerPerson + p.travelFuelTeam)}</div>
             </div>
           </div>
-          <div class="notice-box notice-teal" style="margin-bottom:10px;">
-            <strong>🏨 ທີ່ພັກ:</strong> ຄ່າຫ້ອງພັກ (${fmtLAK(p.hotelAllowance)}) ໄດ້ລວມໃນຍອດເງິນສົດແລ້ວ — ໃຫ້ຜູ້ຝຶກອົບຮົມຊອກຫາທີ່ພັກຕາມອັດທະຍາໃສ.
+          <div class="breakdown-box">
+            <table class="breakdown-table">
+              <thead>
+                <tr><th>ລາຍການຄິດໄລ່ຕາມ Excel</th><th style="text-align:right;">ຕໍ່ 1 ທ່ານ</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1. ອັດຕາກິນມື້ປະຊຸມ (5 ວັນ × 175,000 ₭)</td><td class="amt">${fmtLAK(p.perDiemMeeting)}</td></tr>
+                <tr><td>2. ອັດຕາກິນມື້ເດີນທາງ (2 ວັນ × 250,000 ₭)</td><td class="amt">${fmtLAK(p.perDiemTravel)}</td></tr>
+                <tr><td>3. ຄ່າພັກເຊົາ (6 ຄືນ × 350,000 ₭) — ຊອກທີ່ພັກຕາມອັດທະຍາໃສ</td><td class="amt">${fmtLAK(p.hotelAllowance)}</td></tr>
+                <tr><td>4. ຄ່ານ້ຳມັນລົດຫົວໜ້າຄະນະ (1 ຄັນ, ${p.distanceKm} km ໄປ-ກັບ)</td><td class="amt">${fmtLAK(p.travelFuelTeam)} (ສະເພາະ 1 ຄັນ)</td></tr>
+                <tr class="row-total"><td>ລວມຮັບຕົວຈິງ (ວິຊາການ / ຫົວໜ້າຄະນະ)</td><td class="amt">${fmtLAK(p.envelopePerPerson)} / ${fmtLAK(p.envelopePerPerson + p.travelFuelTeam)}</td></tr>
+              </tbody>
+            </table>
           </div>
           <div class="notice-box notice-gold">
             <strong>✅ ບໍ່ຕ້ອງການເອກະສານດ້ານການເງິນ:</strong> ບໍ່ຕ້ອງນຳໃບບິນໂຮງແຮມ ຫຼື ເອກະສານການເງິນມາສະສາງ — ສາມາດມາເຊັນຮັບເງິນສົດໄດ້ເລີຍ ໂດຍບໍ່ຕ້ອງການເອກະສານຢັ້ງຢືນ.
@@ -1368,14 +1420,14 @@
 
       panel.innerHTML = `
         <div class="allowance-header">
-          <h3>📍 ລາຍລະອຽດສິດປະໂຫຍດ: ${p.name}</h3>
+          <h3>📍 ລາຍລະອຽດສິດປະໂຫຍດ (ຄິດໄລ່ຕາມ Excel): ${p.name}</h3>
           <span class="badge badge-navy">${p.participants} ທ່ານ • ລົດ ${p.cars} ຄັນ • ໄລຍະທາງ ${p.distanceKm} km</span>
         </div>
         <div class="kpi-grid">
           <div class="kpi">
-            <div class="kpi-label">ເບ້ຍລ້ຽງ + ຄ່າພັກເຊົາ (ຕໍ່ 1 ທ່ານ)</div>
+            <div class="kpi-label">ອັດຕາກິນ + ຄ່າພັກເຊົາ (ຕໍ່ 1 ທ່ານ)</div>
             <div class="kpi-value">${fmtLAK(perDiemPlusHotel)}</div>
-            <div class="kpi-sub">ເບ້ຍລ້ຽງ ${fmtLAK(perDiemTotal)} + ຄ່າພັກ ${fmtLAK(p.hotelAllowance)} (ຊອກທີ່ພັກຕາມອັດທະຍາໃສ)</div>
+            <div class="kpi-sub">ກິນ ${fmtLAK(perDiemTotal)} (5×175k + 2×250k) + ພັກ ${fmtLAK(p.hotelAllowance)} (6×350k)</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">ຄ່ານ້ຳມັນລວມທັງແຂວງ (${p.cars} ຄັນ)</div>
@@ -1383,16 +1435,28 @@
             <div class="kpi-sub">ເດີນທາງ ${fmtLAK(p.travelFuelTeam)} + ບໍລິຫານ ${fmtLAK(p.adminFuelTeam)} (ສະເລ່ຍ ${fmtLAK(avgFuelPerPerson)}/ທ່ານ)</div>
           </div>
           <div class="kpi cash-total">
-            <div class="kpi-label">ລວມຮັບເງິນສົດຕົວຈິງ/ທ່ານ (ລວມຄ່າພັກແລ້ວ)</div>
+            <div class="kpi-label">ຍອດໃສ່ຊອງເງິນສົດ/ທ່ານ (ລວມຄ່າພັກແລ້ວ)</div>
             <div class="kpi-value">${fmtLAK(p.envelopePerPerson)}</div>
-            <div class="kpi-sub">ຍອດຄຳນວນເຕັມ ${fmtLAK(totalCashPerPersonExact)} (ໃສ່ຊອງປັດເສດລົງ 5,000 ₭)</div>
+            <div class="kpi-sub">ຍອດຄຳນວນເຕັມ ${fmtLAK(totalCashPerPersonExact)} • ລວມທັງແຂວງ ${fmtLAK(totalTeamExact)}</div>
           </div>
         </div>
-        <div class="notice-box notice-teal" style="margin-bottom:10px;">
-          <strong>🏨 ທີ່ພັກຕາມອັດທະຍາໃສ:</strong> ຄ່າຫ້ອງພັກ (${fmtLAK(p.hotelAllowance)}/ທ່ານ) ໄດ້ລວມເຂົ້າໃນຍອດເງິນສົດດ້ານເທິງແລ້ວ — ໃຫ້ຜູ້ຝຶກອົບຮົມຊອກຫາ ແລະ ຈອງທີ່ພັກໄດ້ເລີຍຕາມອັດທະຍາໃສ.
+        <div class="breakdown-box">
+          <table class="breakdown-table">
+            <thead>
+              <tr><th>ລາຍການຄິດໄລ່ຕາມ Excel</th><th style="text-align:right;">ຕໍ່ 1 ທ່ານ</th><th style="text-align:right;">ລວມທັງແຂວງ (${p.participants} ທ່ານ)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. ອັດຕາກິນມື້ປະຊຸມ (5 ວັນ × 175,000 ₭)</td><td class="amt">${fmtLAK(p.perDiemMeeting)}</td><td class="amt">${fmtLAK(p.perDiemMeeting * p.participants)}</td></tr>
+              <tr><td>2. ອັດຕາກິນມື້ເດີນທາງ (2 ວັນ × 250,000 ₭)</td><td class="amt">${fmtLAK(p.perDiemTravel)}</td><td class="amt">${fmtLAK(p.perDiemTravel * p.participants)}</td></tr>
+              <tr><td>3. ຄ່າພັກເຊົາ (6 ຄືນ × 350,000 ₭) — ຊອກທີ່ພັກຕາມອັດທະຍາໃສ</td><td class="amt">${fmtLAK(p.hotelAllowance)}</td><td class="amt">${fmtLAK(p.hotelAllowance * p.participants)}</td></tr>
+              <tr><td>4. ນ້ຳມັນເດີນທາງ (${p.cars} ຄັນ, ${p.distanceKm} km, ${p.kmPerLiter} km/L, ໄປ-ກັບ ${p.litersOneWay * 2} L/ຄັນ)</td><td class="amt">${fmtLAK(travelFuelPerPerson)}</td><td class="amt">${fmtLAK(p.travelFuelTeam)}</td></tr>
+              <tr><td>5. ນ້ຳມັນບໍລິຫານໃນເມືອງ (5 L × ${p.cars} ຄັນ × 5 ວັນ × 34,110 ₭/L)</td><td class="amt">${fmtLAK(adminFuelPerPerson)}</td><td class="amt">${fmtLAK(p.adminFuelTeam)}</td></tr>
+              <tr class="row-total"><td>ລວມຮັບຕົວຈິງ (ຕາມ Excel) / ຍອດຊອງປັດລົງ 5,000 ₭</td><td class="amt">${fmtLAK(totalCashPerPersonExact)} (${fmtLAK(p.envelopePerPerson)})</td><td class="amt">${fmtLAK(totalTeamExact)}</td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="notice-box notice-gold">
-          <strong>✅ ບໍ່ຕ້ອງການເອກະສານດ້ານການເງິນ:</strong> ບໍ່ຕ້ອງນຳໃບບິນໂຮງແຮມ, ໃບບິນນ້ຳມັນ ຫຼື ເອກະສານຢັ້ງຢືນດ້ານການເງິນມາສະສາງ — ສາມາດມາເຊັນຮັບເງິນສົດໄດ້ເລີຍໃນມື້ເລີ່ມ ຫຼື ມື້ປິດຝຶກອົບຮົມ. (ອີງຕາມລາຄານ້ຳມັນ 34,110 ກີບ/ລິດ, ອັດຕາ ${p.kmPerLiter} km/L, ໄປ-ກັບ ${p.litersOneWay * 2} L/ຄັນ).
+          <strong>✅ ບໍ່ຕ້ອງການເອກະສານດ້ານການເງິນ:</strong> ບໍ່ຕ້ອງນຳໃບບິນໂຮງແຮມ, ໃບບິນນ້ຳມັນ ຫຼື ເອກະສານຢັ້ງຢືນດ້ານການເງິນມາສະສາງ — ສາມາດມາເຊັນຮັບເງິນສົດໄດ້ເລີຍໃນມື້ເລີ່ມ ຫຼື ມື້ປິດຝຶກອົບຮົມ.
         </div>
       `;
     }
